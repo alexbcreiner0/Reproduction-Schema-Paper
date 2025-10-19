@@ -1,0 +1,261 @@
+\section{A Gentle Derivation of Morishima's Solution}\label{numerical_derivation}
+I hope I have convinced the reader what `fixing' Marx's reproduction schema means here. Our task is to find equilibrium growth paths for a capitalist system in which capitalists from both departments are investing a fixed proportion of their surplus value back into production each period. Additionally, we must maintain supply-demand equilibrium at all times. Such conditions are what the liberal political economists of Marx's time claimed would be prosperous to all. After deriving these paths, we will try see if there is anything wrong with that outlook. (It turns out that this part will not be difficult.) 
+
+%TODO: Add credit to Jao here
+My presentation here is meant to be understandable by anyone regardless of their mathematical background. For those more mathematically inclined, finer details and the process of actually solving the equations we set up here can be found in appendix ???. As for analyzing the results, I have included with this paper an `app' which can be used to visualize the solutions to these equations, and I strongly believe that what the reader sees in that visualization will be enough to show them clearly how thoroughly it shatters the arguments of the political economists of Marx's time, as well as what it says about free market capitalism in general. If the reader gets lost in this derivation, they are highly encouraged to return and reread it after reading our discussion of the solutions. 
+\subsection{Key Variables and Assumptions}\label{assumptions}
+First, let us state the assumptions of our model capitalist society:
+\begin{enumerate}
+    \item The technological state of society is fixed and unchanging. As we will see, this does \emph{not} necessarily mean that the overall composition of capital will remain the same from one production period to another. Rather, it means that the individual compositions of capital of each department are fixed and unchanging. If a capitalist from the steelmaking industry generally spends $80$\% of their capital on means of production and $20$\% on labor power, then the composition of capital for steelmaking is $\frac{80}{20}=4$, and \emph{this} is what we are saying will not change.
+    \item The rate of exploitation is a global social constant. Two capitalists who purchase the same amount of labor power will always receive the same amount of surplus value for their purchase, and this amount will never be allowed to change.
+    \item The money rate of profit experienced by capitalists is equalized across all industries. Commodities always sell at their fair prices of production.\footnote{We will not need to concern ourselves with what the equilibrium profit rate experienced by capitalists actually ends up being in the derivation of our model. However, as we mentioned in section \ref{transformation}, our model's parameters will end up fully determining what the equilibrium profit rate has to be. Thus the transformation problem will eventually rear it's head within our model, but we do not need to concern ourselves with it right now. We will look at this more closely in section \ref{further_applications}.}
+    \item Since we are concerned with the reproduction of capitalism's circulatory system, we will assume, just as Marx does, that all is well in terms of the reproduction of capitalism's labor relations. By this we mean that the industrial reserve army will always be sufficiently large that capitalists have no problem in finding workers to hire when they want to scale up their production. We further assume that the reserve army is large enough that no amount of hiring or firing within our society will ever be on a scale large enough to significantly affect the pool, thus stabilizing wages.
+    \item No value produced is ever hoarded by either class from one period to the next. All value produced during a production period is either consumed or reinvested before the start of the next period.
+\end{enumerate}
+
+In addition to these assumptions we also have requirements. In particular, we require that at the start of a given production period, all capitalists will choose to reinvest the same fixed proportion of their surplus value, and that supply-demand equilibrium is maintained at all times. This statement is precisely what we must convert into mathematics.\footnote{It should be noted that there is a discrepancy here, in that we are having capitalists make their reinvestment calculations in terms of their surplus value, even though the transformation of value into price has obfuscated and hidden those numbers from them. We will demonstrate in section \ref{further_applications} that having the capitalists reinvesting their profits instead of their surpluses changes nothing about our observations. } 
+
+Towards this end, let us begin to define our variables. We'll begin with the accounting identities we wrote down when discussing Marx's simple reproduction schema: let $y_1$ and $y_2$ represent the total value output from the two departments (that is to say, the total combined value of all commodities produced by each department during the previous production period). In the basic Marxist accounting scheme, we can break both quantities down into constant, variable, and surplus components:
+
+\begin{equation}\label{notgood1}
+y_1 = C_1+V_1+S_1
+\end{equation}
+
+\begin{equation}\label{notgood2}
+y_2 = C_2+V_2 +S_2
+\end{equation}
+
+In the context of simple reproduction, the numbers $y_1$ and $y_2$ remained the same each period. All value produced during a production period was consumed before the next; none is hoarded or invested. Now however, these numbers are expected to change from period to period, and so we see them as functions of time. Let $y_1(t)$ and $y_2(t)$ denote the total value output by departments I and II respectively at the beginning of production periot $t$ (or, equivalently, at the end of period $t-1$). $y_1(0) = y_{1i}$ and $y_2(0) = y_{2i}$ will denote the initial conditions for our system. 
+
+In the new context of extended reproduction, equations \ref{notgood1} and \ref{notgood2} are not going to be sufficient in terms of breaking things down into $C$, $V$ and $S$ components. The reason for this is that if our $y$ values are changing, then the associated $C$, $V$ and $S$ values will be changing as well. However, there is still something constant about the proportions in which $y_1$ and $y_2$ break down into these components which we don't want to lose track of. Isolating these invariants will make our lives much easier. 
+
+% Consider moving this paragraph up to the labor theory of value section
+To keep things as down to earth as possible, let's work our way up from first principles to obtain these constants. Consider a particular commodity, say some model of car. There is a specific bundle of materials which is needed to produce the car, and that this bundle is the same for all manufacturers of that car. That bundle has a fixed value, say of $300$ hours (the unit of time we use to measure value is unimportant - we will go with hours for convenience). As we mentioned, this value can be broken down into it's living and dead labor components. Suppose that $200$ of these $300$ hours constitutes the value of the means of production consumed in making the car (i.e. the dead labor). The remaining $100$ is the time used to assemble the car from those materials. This $2:1$ proportion applies to the car industry generally. Given a single \emph{hour of output value} from the car industry, we will always have that $66\% = \frac{2}{3}$ of that hour is the value of materials used, and $33\% = \frac{1}{3}$ is the value of the living labor added on. The shift here is in our thinking about output from the car industry. Instead of thinking about cars as the unit of output, we are thinking about an abstract hour of output value, and not concerning ourselves with whether or not this corresponds with a single commodity. This is useful, as it homogenizes the outputs of disparate industries and allows us to more easily discuss them together. Define $c=\frac{2}{3}$ and $l=\frac{1}{3}$, and note that these numbers characterize the technological state of our car industry. Every industry has their own little $c$ and little $l$, and all of these $c$'s and $l$'s obey the identity that
+\begin{equation}
+    1=c+l
+\end{equation}
+
+Next, define $c_1$ to be the \emph{average} of all $c$'s belonging to industries in department I, and $c_2$ to be the same for department II. Likewise, define $l_1$ to be the average of all $l$'s belonging to industries in department I, and $l_2$ to be the same for department II. It can easily be shown that $c_1+l_1 = 1$ and $c_2+l_2=1$\footnote{Simply note that 
+    \begin{equation} 
+        c_i+l_i=\frac{\sum c}{n}+\frac{\sum l}{n} = \frac{\sum c+l}{n} = \frac{\sum 1}{n} = \frac{n}{n} = 1
+    \end{equation}
+for $i=1,2$.} The above steps might have seemed small and tedious, but I believe this step is worth doing carefully because it marks an easily missable point at which we are transitioning from our microeconomic assumptions (that these numbers exist and are constant for each industry) to a macroeconomic model which is approximating our \emph{actual} (but still theoretical) model economy. \footnote{For example, it allows us to note that the accuracy of our model depends on how close the compositions of capital for the individual industries of each department are to the average, e.g. that the statistical variance of the compositions composing each industry is small. Having this not be the case does not necessarily invalidate the predictive accuracy of the model, but there would be more to show in order to prove that it does not}. I'll leave it to the reader to judge for themselves whether or not this fundamental approximation meaningfully calls any of the conclusions we reach into question. 
+
+We can now apply these constants to our output functions. Given $y_1(t)$ hours of output value from department I, we have that $y_1(t) = c_1y_1(t)+l_1y_1(t)$, i.e. we can now always compute what portion of a given amount of output from the department is value in the means of production used to produce the output and what portion of it is value in living labor. 
+
+Next we bring into the discussion our rate of exploitation. We will denote this number $e$. Recall that this is to be fixed and constant in our capitalist society. Consider the $l_1$ hours of labor from department $1$. Of this amount, some of it was paid for by a capitalist, and the rest was given over as unpaid labor. The former amount we will denote $v_1$ and the latter we will denote $s_1$. We similarly define $v_2$ and $s_2$ for department II. Thus we have
+\begin{equation}
+    l_1 = v_1+s_1
+\end{equation}
+
+\begin{equation}
+    l_2 = v_2+s_2
+\end{equation}
+
+While $v_1$ and $s_1$ may differ from $v_2$ and $s_2$, our assumption of a uniform and constant rate of exploitation requires that the \emph{ratios} be equal. That is:
+
+\begin{equation}
+    \frac{v_1}{s_1} = \frac{v_2}{s_2} = e
+\end{equation}
+
+Finally, we have the departmental rates of profit\footnote{Since we assume that a uniform rate of profit prevails, these numbers are not related in any sense to the actual money rates of profit that the capitalists are experiencing. Regardless, they can be defined and have theoretical meaning.}:
+\begin{equation}\label{pi}
+    \pi_1 = \frac{s_1}{c_1+v_1}
+\end{equation}
+
+\begin{equation}
+    \pi_2 = \frac{s_2}{c_2+v_2}
+\end{equation}
+
+We now have a full system for breaking down arbitrary value outputs from the two departments, using the six technological $c,v$ and $s$ constants. These allow us to define the departmental (technical) compositions of capital $k_1$ and $k_2$:
+\begin{equation}
+    k_1 = \frac{c_1}{v_1}
+\end{equation}
+
+\begin{equation}
+    k_2 = \frac{c_2}{v_2}
+\end{equation}
+
+To summarize, we have the identities:
+
+\begin{equation}
+    y_1(t)=c_1y_1(t)+v_1y_1(t)+s_1y_1(t) 
+\end{equation}
+
+\begin{equation}
+    y_2(t)=c_2(t)+v_2y_2(t)+s_2y_2(t) 
+\end{equation}
+
+\begin{equation}\label{addsto1}
+    c_1+v_1+s_1=1 
+\end{equation}
+
+\begin{equation}
+    c_2+v_2+s_2=1
+\end{equation}
+
+\subsection{Warmup: Ideal Growth Without Resource Constraints}\label{idealgrowth}
+
+Suppose for the sake of a concrete example that that our model society has the parameters $e=1$, $k_1=1$, and $k_2=4$. I leave it as an exercise to the reader to use the above equations in order to determine from these the $c$'s, $v$'s and $s$'s, which are:
+
+\begin{equation}
+\begin{aligned}
+    c_1 &= \frac{1}{3} & \quad v_1 &= \frac{1}{3} & \quad s_1 &= \frac{1}{3} \\ 
+    c_2 &= \frac{2}{3} & \quad v_2 &= \frac{1}{6} & \quad v_3 &= \frac{1}{6}
+\end{aligned}
+\end{equation}
+
+Alternatively, the reader can simply confirm post-hoc that $k_1$, $k_2$ and $e$ are all what they should be given these numbers.\footnote{This is noteworthy in its own right, as it shows that these three numbers ($k_1$, $k_2$ and $e$) along with the initial value outputs $y_1(0)$ and $y_2(0)$ as well as the rate of capitalist reinvestment, which we will denote $a$, serve to completely determine and parametrize our model.}\footnote{If we are to see this as a model in which multiple sectors from each department have been aggregated together (or even as a simple two-commodity economy), then it should be noted that these numbers do \emph{not} fully determine the underlying system. For example, unit values of commodities themselves can still be virtually anything even after fixing these numbers. However, these underdetermined particularities have no bearing on the dynamics of the model we are about to construct.} Let us denote the rate of reinvestment by capitalists with the letter $a$, and set it to $\frac{1}{2}$ as Marx did (or at least intended to!). Finally, let us suppose initially that our system is initialized with the departmental outputs $y_1(0)=100$ and $y_2(0)=100$. 
+
+We've required that capitalists reinvest half of their surplus. However, we still haven't placed any constraints on yet is \emph{where} capitalists are allowed to reinvest. A capitalist is free to invest their surplus in either department, regardless of their existing capital investments. For this initial example, assume that capitalists always choose to reinvest only in the departments that they are currently involved in. This assumption is not entirely for simplicty's sake. It amounts to the social assumption that capitalists are \emph{lazy}. With a fully equalized rate of profit, any investment will always yield the same profit in return, so why bother doing anything new? 
+
+Now we are all set. Suppose the capitalists behave as we laid out, investing $\frac{1}{2}$ of their surplus value back into their own departments. $y_1(0) = 100$, and $y_2(0) = 100$. What would $y_1(1)$ and $y_2(1)$ be? Let's find out.
+
+Of the $100$ output value from dept. 1, the portion of this which is surplus is $s_1y_1(0) = \frac{1}{3}(100) \approx 34$ (exact numbers will not be important for the point we are making). Capitalists from department $1$ therefore want to reinvest $a=\frac{1}{2}$ of this amount back into production, i.e. $17$ hours. Note that in symbols this is $as_1y_1(0) = 17$. 
+
+These $17$ hours of value next need to be split up into value in means of production and value in labor power according to the departmental composition of capital. Since $k_1=1$, this means that $8.5$ of those $17$ hours will be going towards means of production, while the remaining $8.5$ will be going towards labor power. This second $8.5$ going towards labor power is special, in that it is the part which will generate surplus value for the capitalists. The amount of surplus generated is specified by the rate of exploitation $e$. $e=1$ means that we have an hour of paid labor for every hour of unpaid labor, meaning that we will generate $8.5$ hours of surplus labor.
+
+This gives us everything we need to determine the output from department I at the end of the next period, $y_1(1)$. In words, $y_1(1)$ will be the old output value $y_1(0)$ plus the amount of the surplus from the previous period which was reinvested plus the surplus value which is generated by that reinvestment. That is:
+
+\begin{equation}
+    y_1(1) = 100 + 8.5 + 8.5 + 8.5 = 125
+\end{equation}
+
+To be clear, the first two $8.5$'s here are constitutive of the $17$ hours of surplus reinvested, while the final $8.5$ is the surplus value generated. Let's now express this calculation symbolically. We already mentioned that the surplus reinvested was $as_1y_1(0)$. The way that this amount splits between constant and variable capital in general can be found by noting that $\frac{c_1}{c_1+v_1}$ is the proportion of capital invested which is constant capital, and likewise $\frac{v_1}{c_1+v_1}$ is the proportion which is variable capital. To put it a bit more algebraically: 
+
+\begin{equation}\label{equation-breaking-into-constant-and-variable}
+    as_1y_1(0) = \left( \frac{c_1+v_1}{c_1+v_1} \right)as_1y_(0) = \frac{c_1}{c_1+v_1}as_1y_1(0) + \frac{v_1}{c_1+v_1}as_1y_1(0)
+\end{equation}
+
+The surplus value generated is $e$ multiplied by the amount of variable capital reinvested. Cleaning this up a bit we have
+\begin{equation}
+    e\frac{v_1}{c_1+v_1}as_1y_1(0) = \frac{s_1}{\cancel{v_1}}\frac{\cancel{v_1}}{c_1+v_1}as_1y_1(0) = \frac{s_1}{c_1+v_1}as_1y_1(0)
+\end{equation}
+
+We now have everything we need in order to express $y_1(1)$ symbolically and clean up the result:
+\begin{align}
+    y_1(1) &= 100 + 8.5 + 8.5 + 8.5 \\
+          &= y_1(0) + \frac{c_1}{c_1+v_1}as_1y_1(0)+\frac{v_1}{c_1+v_1}as_1y_1(0)+\frac{s_1}{c_1+v_1}as_1y_1(0) \\
+          &= y_1(0)+\frac{\cancelto{1}{c_1+v_1+s_1}}{c_1+v_1}as_1y_1(0) \label{cancelto1} \\
+          &= y_1(0)+a\cancelto{\pi_1}{\frac{s_1}{c_1+v_1}}y_1(0) \label{canceltopi} \\
+          &= y_1(0)+a\pi_1y_1(0) \\
+          &= (1+a\pi_1)y_1(0)
+\end{align}
+
+Here the cancellation on line \ref{cancelto1} is due to equation \ref{addsto1} and the cancellation on line \ref{canceltopi} is due to \ref{pi}. That cleaned up quite nicely! From working this out, we have quite a bit more than just $y_1$ at the end of the first period. By an identical sequence of steps, we would find that 
+
+\begin{equation}
+    y_1(2) = (1+a\pi_1)y_1(1) = (1+a\pi_1)^2y_1(0)
+\end{equation}
+
+Similarly, $y_1(3) = (1+a\pi_1)^3y_1(0)$ and so on. We thus have computed the entire growth path for department I:
+
+\begin{equation}
+    y_1(t) = (1+a\pi_1)^ty_1(0)
+\end{equation}
+
+Everything we just did for department I also applies to department II. If we were to repeat the argument, we would end up with
+
+\begin{equation}
+     y_2(t) = (1+a\pi_2)^ty_2(0)   
+\end{equation}
+
+We can plug in our $c$'s, $v$'s and $s$'s to find $1+a\pi_1 = \frac{5}{4}$ and $1+a\pi_2 = \frac{11}{10}$. We therefore have the concrete growth paths:
+
+\begin{equation}
+    y_1(t) = \left( \frac{5}{4} \right)^t(100) \\
+\end{equation}
+
+\begin{equation}\label{idealgrowthdept2}
+    y_2(t) = \left( \frac{11}{10} \right)^t(100)
+\end{equation}
+
+\begin{figure}\centering
+\includegraphics[width=12cm]{assets/ideal-graph-py.png}
+\caption{Equilibrium growth paths if capitalists had no physical limitations on their reinvestment.}\label{ideal}
+\end{figure}
+
+Figure \ref{ideal} shows the graphs of the growth paths we just derived. This is perfect exponential growth. Everything seems smooth and prosperous. 
+
+\subsection{Imposing Physical Constraints}
+
+The growth we just described assumes that the capitalist is always to pursue whatever growth they desire. This assumes two things which were not included in our initial listing(\ref{assumptions}):
+
+\begin{itemize}
+    \item[(1)] That a sufficient amount of means of production were produced inhese are the main functions to look at. the previous period
+    \item[(2)] That sufficient consumer goods were produced to bring in the new workers necessary for this growth. 
+\end{itemize}
+
+When we remove these assumptions, a bit of labor time cost accounting will show that such growth is generally not physically possible.
+
+\subsubsection{Required Capital Goods}\label{capgoodsreq}
+Consider specifically the ideal growth observed from $t=0$ to $t=1$. This had department I going from a value output $100$ to a value output of $125$. The change for department II can be computed from equation \ref{idealgrowthdept2}: it goes from $100$ to $110$. 
+
+To produce a value output of $125$ hours, department I needs $c_1(125) = \frac{1}{3}(125) \approx 42$ hours of means of production to be available for purchase at the beginning of the period. Likewise department II needs $c_2(110) = \frac{2}{3}(110) \approx 73$ hours worth of means of production to be available. Thus, the total value of means of production which would need to be available for this kind of growth is approximately $73+42 = 115$. To summarize and express this symbolically (since this calculation will be important soon) we have that the required value in means of production in order to produce $y_1(t)+y_2(t)$ total value output is given by the expression
+
+\begin{equation}\label{requiredmeans}
+    c_1y_1(t)+c_2y_2(t)
+\end{equation}
+
+The problem is that the capitalists at time $t=0$ \emph{do not have the required means of production for this}. They have $100$ hours worth, but they need $115$. We are $15$ hours short. Even leaving aside the specific machines and materials needed, these numbers simply don't work out. Before even checking to see if the necessary consumer goods exist, we can see that growth of this sort is \emph{impossible} in our model, but let us nonetheless look at this, because here we see the issue inverted. 
+
+\subsubsection{Required Wage Goods}\label{wagegoodsreq}
+As noted, growing the wage goods department from $100$ hours at $t=0$ to $125$ hours at $t=1$. This would require $v_1(125) = \frac{1}{3}(125)\approx 42$ worth of consumer goods to pay workers in department I, and $v_2(110) = \frac{1}{6}(110) \approx 18$ hours for workers in department II. Thus, $60$ hours worth of consumer goods total are needed to pay all of the new hires necessary for the desired growth.
+
+This isn't the end of it, though, since the capitalists also need to eat. Since we are assuming no hoarding, we know that the capitalists are going to consume whatever they don't reinvest. If dept. I capitalists are investing $as_1y_1(0)$ into production, then this means they must be consuming $(1-a)s_1y_1(0)$ hours worth of consumer goods. Likewise capitalists from dept. II need to consume $(1-a)s_2y_2(0)$ hours worth of consumer goods. In total, capitalist consumption amounts to $(\frac{1}{2})(\frac{1}{3})(100)+(\frac{1}{2})(\frac{1}{6})(100) \approx 25$ hours. To summarize in symbols, we have derived that the required value in consumer products in order to produce a total value output of $y_1(t)+y_2(t)$ is given by the expression 
+
+\begin{equation}\label{requiredconsume}
+    v_1y_1(t) + v_2y_2(t)+(1-a)s_1y_1(t)+(1-a)s_2y_2(t)
+\end{equation}
+
+In summary, $60+25 = 85$ hours worth of labor goods are required in total for the desired growth, even though we have $100$ hours available. Thus the required goods \emph{are} available, but that proceeding along these lines (putting aside for a moment the unmet need for capital goods) would result in an \emph{oversupply}. 
+
+\subsubsection{Reflections and Observations}
+To summarize, growth of the sort described in section \ref{idealgrowth} from $t=0$ to $t=1$ is not possible when we impose physical constraints and require a preservation of supply-demand equilibrium. The transition of the value outputs from $(100,100)$ to $(125, 110)$ would require more capital goods than are presently available, and would fail to consume all of the wage goods. 
+
+We argued earlier that the `lazy' ideal growth paths are what capitalists would like to do. Within this framing, it becomes tempting to see things from the capitalists perspective. What do they see? They see that society has \emph{too many} wage goods and \emph{not enough} capital goods. This makes it very tempting to use words like \emph{oversupply} and \emph{undersupply} to reflect the that the capitalists are seeing, but doing so would be a mistake, \emph{because our model maintains perpetual supply demand equilibrium}. What we are noting is an impulsive assessment of the capitalist class which agitates them into acting in a way which they rather wouldn't, but which nonetheless does not actually disrupt equilibrium in any real way. In order to avoid confusion, we will say that the desired growth is impossible due to an \textbf{overemphasized} wage goods department and an \textbf{underemphasized} capital goods department. To be overemphasized is not to be oversupplied, and to be underemphasized is not to be undersupplied. Rather, these words are reflective of a certain unconscious perception of the capitalist class which desires to grow in a certain way, but cannot due to either a lack of available resources, or to their unwavering dedication towards preserving stable market equilibrium. 
+
+Moving on then, is there any way to grow our economy at a fixed 50\% surplus reinvestment rate while maintaining steady market equilibrium? The answer is yes, but we will need to give the capitalists more flexibility than we anticipated. Consider the underemphasized wage goods department. This department, recall, has a higher composition of capital ($k_2 = 4$), and thus any investment at all will require more capital goods (which we already have an underemphasized amount of) than an equal investment in the capital goods department. It appears therefore as if the only way to pursue growth on the order of 50\% surplus reinvestment will require us allowing capitalists to \emph{divest} their investments from the wage goods departments into the capital goods departments, to correct the `emphasis imbalance'. Only by a \emph{contraction} of the wage goods sectors of the economy can we hope to grow the overall size of the economy!
+
+This is a startling realization, to say the least. The political economists of Marx's time likely would never have believed that supply-demand equilibrium could be tumultuous enough involve spontaneous contractions of entire sectors of the economy. Yet what we will show is that such contractions are \emph{required} to have any hope of maintaining equilibrium while simultaneously growing in the way capitalists would realistically want to. 
+
+To complete the numerical example we started, it turns out that there is only a single possible pair of values for $y_1(1)$ and $y_2(1)$ which would see capitalists reinvesting the full 50\% of their surplus value accumulated during the period $t=0$:
+
+\begin{equation}
+    y_1: 100 \to 200
+\end{equation}
+\begin{equation}
+    y_2: 100 \to 50
+\end{equation}
+
+Thus, our society would see the wage goods department contracted to half of its size, and the capital goods doubled in size. Note that this means \emph{mass layoffs} - half the workers in department II would be let go, \emph{even in equilibrium!} We will return to this point later, but now we should take a moment and note that this was likely where Marx began to struggle. It's easy enough to confirm (and I recommend that the reader do so) that this growth is indeed possible within the resource constraints without disrupting supply-demand equilibrium, and that such growth does in fact correspond to 50\% surplus reinvestment. Actually calculating the numbers, on the other hand, is tricky. The real issue, more likely, is simply a matter of mathematical maturity. The kind of training required to navigate these considerations requires formal training for most which Marx simply did not have access to. 
+
+Nonetheless, we can start to see a glimpse of Marx's completed argument bearing out some very harsh conclusions about the nature of growth under capitalism, even in the idealized conditions of perpetual equilibrium. These were the conditions which the political economists believed would be utopian in nature, and yet we are seeing the inevitability of mass layoffs. 
+
+But those layoffs are not even the end of it, since the new numbers we are left with have the same issues in reverse. We are now faced with an overemphasized wage goods department and an underemphasized wage goods department! Thus the disruptions to the labor force will continue, with even greater intensity, from $t=1$ to $t=2$. More layoffs, and more chaos, with no end in sight. 
+
+\subsection{General Expression of the Model}
+%TODO add this to the argument later
+%Layoffs are one thing, you might say, but a growing economy means that the laid off workers can find new jobs in the other department, right? It depends. \emph{If} the layoffs are coming from the department with the lower composition of capital, then those workers will likely be needed elsewhere. Otherwise, all bets are off, and in fact there is no guarantee that the overall societal demand for labor won't \emph{fall} as the economy grows. Indeed, buried in these observations is a tendency for a growing reserve army which is \emph{completely independent of anything Marx mentions in volume I}. This is what Morishima uses his model to argue for, and we will consider the efficacy of his argument later in the paper.
+
+%Returning to our concrete example, I believe that finding these numbers was precisely Marx's mathematical roadblock. He would simply not have had the tools to do it, let alone to derive the entire growth path like we did in the case where we weren't considering physical constraints. The mathematical tools for such a task would not have even existed yet! This is why the root cause of why he resorted to his strange investment scheme. 
+
+The equations \ref{requiredmeans} and \ref{requiredconsume} expressing our resource constraints fully characterise our system. We express them as a system here in order to complete our description of the model. Letting $b=(1-a)$ denote the proportion of surplus value which capitalists will consume from one period to another, we have that the growth paths $y_1(t)$ and $y_2(t)$ must satisfy the physical requirements
+\begin{align}\label{difference_eqns}
+    y_1(t) &=c_1y_1(t+1) +c_2y_2(t+1) \\
+    y_2(t) &=v_1y_1(t+1)+v_2y_2(t+1)+bs_1y_1(t)+bs_2y_2(t)
+\end{align}
+
+In plain English, we are saying here that the total value of the means of production available at the beginning of a production period must always be exactly equal to the value of the means of production required for the projected growth (computed in the way we discussed in section \ref{capgoodsreq}), and that the total value of wage goods must always be exactly equal to the total value of wage goods consumed by workers plus the value in consumer goods consumed by capitalists. This total, computed as we discussed in section \ref{wagegoodsreq}, involves consumption by the capitalists of an amount $(1-a)$ of their surplus value obtained from production. Thus the required reivestment rate is contained here as well, albeit implicitly. Finally note that the requirement of perpetual supply-demand equilibriumis also present here in in the equal signs. A relaxed model which merely requires that the materials be consistently available (but allowing for disruptions to supply and demand) can easily be obtained by replacing the equal signs with $\geq$ signs, thus turning our system of equations into a system of inequalities. Neither Morishima nor myself have tried to think about what changes in the analysis by relaxing this constraint, but such an investigation could be very interesting in its own right.
+
+The process of mathematical discovery we just walked through to get to these equations is often underlooked as a source of difficulty in mathematics, but I would argue that it is the hardest part. It requires the kind of training and practice in formal reasoning which Marx never had access to, and maybe even did not exist during his time period. Not only this, writing these equations down would not have even been useful to Marx, since solving such a system, either analytically or by way of numerical approximation, would be far out of his reach. 
+
+Indeed, those who are more versed in mathematics will recognize this as a system of difference equations. To `solve' such equations is to solve for an entire pair of functions $y_1$ and $y_2$, not just a pair of numbers. You can choose to see the solution to such systems either as a pair of infinite sequences of numbers, or alternatively as a pair of curves. One is typically not taught how to solve such systems until taking a differential equations class in college. To quote Morishima on the matter:
+
+``The unnatural adjustment of the rate of accumulation by capitalists of department II to the exogeneously determined rate of accumulation in department I was invited by Marx merely as a \emph{deus ex machina}. However we should not be too surprised that Marx performed so poorly in this case. Even Walras could not properly solve the simultaneous differential (or difference) equations describing the process of \emph{tatonnement}. Remembering that Marx had begun his academic career as a philosophical student and learned mathematical economics by himself, we should be greatly impressed by his model, which may be taken as the prototype of the present-day Leontief-von Neumann models. In mathematical economics, like other sciences, the most important thing is to pose fundamental problems. Once models have been formulated, their solution may be relegated to assistants or even computers.''(\cite{morishima}p.125)
+
+On that last point, back in 1973 when Morishima wrote his book, we should not be surpsised that he himself only foresaw computers as a way to solve such equations. Indeed, computers can do much more than this - they can allow us to \emph{explore} the set of solutions. The solution itself is not too difficult to find analytically for those already versed in solving systems of differential equations - that process, as well as some formal results about the set of solutions, can be found in appendix \ref{appendixA}, or in Morishima's book. 
+
+The exact mathematical form of the solution to this system is not important to us. Instead, I've included a companion `app' which allows us to visualize and explore the solutions. Let us now turn to that, and see for ourselves what Marx's final punchlines to volume II ought to have been. 
+
+

@@ -1,0 +1,121 @@
+\section{Solving the Difference Equations}\label{appendixA}
+\textbf{The following section is not for the mathematically feint of heart, and is only here for completeness. There is no need for you to understand this solution in order to understand the contents of this paper!}
+
+Solving the system 
+\begin{align}
+	& y_1(t) = c_1y_1(t+1) + c_2y_2(t+1) \label{sys1} \\
+	& y_2(t) = v_1y_1(t+1) + v_2y_2(t+1) + bs_1y_1(t) + bs_2y_2(t) \label{sys2}
+\end{align}
+will require some familiarity with linear algebra. In particular, we will need to diagonalize a matrix. Firstly, we can rewrite this system as a matrix equation:
+\begin{align}
+	\begin{pmatrix} y_1(t) \\ y_2(t) \end{pmatrix} &= \begin{pmatrix} c_1 & c_2 \\ v_1 & v_2 \end{pmatrix} \begin{pmatrix} y_1(t+1) \\ y_2(t+1) \end{pmatrix} + \begin{pmatrix} 0 & 0 \\ bs_1 & bs_2 \end{pmatrix} \begin{pmatrix} y_1(t) \\ y_2(t) \end{pmatrix} \\
+	&= \begin{pmatrix} c_1 & c_2 \\ \frac{bs_1c_1 + v_1}{1-bs_2} & \frac{bs_1c_2 + v_2}{1-bs_2} \end{pmatrix}\begin{pmatrix} y_1(t+1) \\ y_2(t+1) \end{pmatrix} \\
+	&:= \begin{pmatrix} M_{11} & M_{12} \\ M_{21} & M_{22} \end{pmatrix}\begin{pmatrix} y_1(t+1) \\ y_2(t+1) \end{pmatrix}
+\end{align}
+To diagonalize the matrix $M$ is to find a basis on which $M$ acts `nicely'. If we find that, then we can re-express the system of equations in that new basis, solve it there, and then shift back into the standard one. This nice basis is the eigenbasis of the matrix, which may or may not exist. Assuming it does for the moment let $\mu_1$ and $\mu_2$ denote the eigenvalues of $M$ (in desmos they are $\theta_1$ and $\theta_2$). Through setting the determinant of $M-\mu I$ equal to 0, then applying the quadratic formula and simplifying the contents of the radical, we get
+\begin{align}
+	& \mu_1 =  \frac{1}{2}(M_{11}+M_{22}+\sqrt{(M_{11}-M_{22})^2 + 4M_{12}M_{21}}) \\
+ & \mu_2 =  \frac{1}{2}(M_{11}+M_{22}-\sqrt{(M_{11}-M_{22})^2 + 4M_{12}M_{21}}) 
+\end{align} 
+Since all of the $M_{ij}$s are positive we can see immediately that $\mu_1$ is always positive. Furthermore since the radical is always positive, $\mu_1$ is more than halfway between the smaller and the bigger of $M_{11}$ and $M_{22}$, so it must be bigger than at least one of these. Note that there exists some $u>0$ such that 
+\begin{align}
+	\sqrt{(M_{11}-M_{22})^2 + 4M_{12}M_{21}} = |M_{11} - M_{22}| + u 
+\end{align} 
+since this is the distance plus some extra positive stuff inside the radical. Considering $\mu_2$ with this in mind, we see that we are taking the halfway point between $M_{11}$ and $M_{22}$, and subtracting away more than half the distance between them. Therefore $\mu_2$ may or may not be negative, but is always smaller than  both of $M_{11}$ and $M_{22}$. From the same argument we can also see that $\mu_1$ is \emph{bigger} than $M_{11}$ and $M_{22}$. When $\mu_1$ and $\mu_2$ are both positive, it is of course the case that $\mu_1 > \mu_2$. Suppose that $\mu_2$ is negative and that $\mu_1 < -\mu_2$. Then 
+\[ \frac{1}{2}(M_{11}+M_{22}+|M_{11} - M_{22}| + u < -\frac{1}{2}(M_{11}+M_{22}-|M_{11} - M_{22}| - u \]
+But this would imply that $M_{11} + M_{22} < 0$, which is a contradiction since all of these entries are positive. Thus we have the following facts known about the eigenvalues:
+\begin{itemize}
+	\item[(1)] $\mu_1 > 0$.
+	\item[(2)] $\mu_1$ is bigger than both $M_{11}$ and $M_{22}$
+	\item[(3)] $\mu_2$ is smaller than both $M_{11}$ and $M_{22}$
+	\item[(4)] $\mu_1 > |\mu_2|$.
+\end{itemize}
+Next let
+\begin{align}
+	\vec{m}_1 = \begin{pmatrix} m^1_1 \\ m^1_2 \end{pmatrix}  \hspace{2cm} \begin{pmatrix} m^2_1 \\ m^2_2 \end{pmatrix}
+\end{align}
+denote eigenvectors associated with $\mu_1$ and $\mu_2$. These must satisfy the equations. (In desmos these are $m_{11}, m_{12},m_{21},m_{22}$.) 
+\begin{align}
+	& (M_{11} - \mu_1)m^1_1 + M_{12}m^1_2 = 0  \label{e11}\\
+	& M_{21}m^1_1 + (M_{22} - \mu_1)m^1_2 = 0 \label{e12}
+\end{align}
+\begin{align}
+	& (M_{11} - \mu_2)m^2_1 + M_{12}m^2_2 = 0  \label{e21}\\
+	& M_{21}m^2_1 + (M_{22} - \mu_2)m^2_2 = 0 \label{e22}
+\end{align}
+We can see here that $M_{11} - \mu_1$ is always negative by observation $(2)$ earlier pertaining to the $\mu$'s, and so subtracting this term over and dividing we see that $m^1_1 = xm^2_1$ for some positive ratio $x$. Thus we can take the vector $\vec{m}_1$ as consisting of two positive entries. Namely let $m^1_1 = 1$, so that 
+\begin{align}
+	m_2^1 = \frac{\mu_1-M_{11}}{M_{12}}m^1_1
+\end{align}
+ Since $M_{11} - \mu_2$ is always positive, subtracting the term over and dividing gives that $m^2_1 = -xm^2_2$ for some positive $x$, and therefore we can take $\vec{m}_2$ as having a positive first entry and a negative second entry. In particular, again taking $m^2_1 = 1$, we have
+ \begin{align}
+ 	m^2_2 = \frac{\mu_2-M_{11}}{M_{12}}m^2_1
+ \end{align}
+  Thus $\vec{m}_1$ points somewhere in quadrant $1$ and $\vec{m}_2$ points somewhere in quadrant $2$, which is enough to be sure they are linearly independent. It follows that $M$ has an eigenbasis, and thus is always diagonalizable, as long as both $\mu$ values are positive, which itself can be easily verified as the case as long as $k_1 \neq k_2$ (which is why my system breaks when you set them equal). Let 
+\begin{align}
+	 P = \begin{pmatrix} m^1_1 & m^2_1 \\ m^1_2 & m^2_2 \end{pmatrix} \implies P^{-1} = \frac{1}{m^1_1m^2_2-m^2_1m^1_2} \begin{pmatrix} m^2_2 & -m^2_1 \\ -m^1_2 & m^1_1 \end{pmatrix} 
+\end{align}
+Here seeing $P$ and $P^{-1}$ as change of basis matrices, $P$ takes vectors in the eigenbasis back to the standard basis, while $P^{-1}$ takes vectors from the standard basis into the eigenbasis. Let $\vec{y}(t)$ denote the pair of $y$ values in the standard basis, $\vec{z}(t)$ the vector in the eigenbasis, i.e. 
+\begin{align}
+	\vec{z}(t) = P^{-1}\vec{y}
+\end{align}
+Then $M = PDP^{-1}$, where 
+\begin{align}
+D = \begin{pmatrix} \mu_1 & 0 \\ 0 & \mu_2 \end{pmatrix}
+\end{align} 
+so that
+\begin{align}
+	& \vec{y}(t) = PDP^{-1}\vec{y}(t+1) = PD\vec{y}_{\mathcal{M}}(t+1) \\
+	&\implies \vec{z}(t) = D\vec{z}(t+1) \\
+	&\implies \begin{pmatrix} z_1(t) \\ z_2(t) \end{pmatrix} = \begin{pmatrix} \mu_1z_1(t+1) \\ \mu_1z_2(t+1) \end{pmatrix}
+\end{align}
+Letting $\eta_1 = z_1(0)$ and $\eta_2 = z_2(0)$ represent the initial values of $z_1$ and $z_2$ (in desmos they are $r_1$ and $r_2$), i.e.
+\begin{align}
+	 \begin{pmatrix} \eta_1 \\ \eta_2 \end{pmatrix} = \frac{1}{m^1_1m^2_2-m^2_1m^1_2} \begin{pmatrix} m^2_2 & -m^2_1 \\ -m^1_2 & m^1_1 \end{pmatrix} \begin{pmatrix} y_1(0) \\ y_2(0) \end{pmatrix}
+\end{align}
+Thus
+\begin{align}
+	& \eta_1 = \frac{m^2_2y_1(0)-m^2_1y_2(0)}{m^1_1m^2_2-m^2_1m^1_2} = \frac{(\mu_2-c_1)y_1(0)-c_2y_2(0)}{m^1_1(\mu_2-\mu_1)} \\
+	& \eta_2 = \frac{-m^1_2y_1(0)+m^1_1y_2(0)}{m^1_1m^2_2-m^2_1m^1_2} = \frac{-(\mu_1-c_1)y_1(0)+c_2y_2(0)}{m^2_1(\mu_2-\mu_1)}
+\end{align} 
+ we have then that $z_i(t+1) = \frac{1}{\mu_i}z_1(t)$ for each $i$, so that 
+\begin{align}
+	 & z_1(t+1) = \frac{1}{\mu_1^t}\eta_1 \\
+	 & z_2(t+1) = \frac{1}{\mu_2^t}\eta_2
+\end{align}
+But $\vec{y}(t+1) = P\vec{z}(t+1)$, so 
+\begin{align}
+	 \begin{pmatrix} y_1(t+1) \\ y_2(t+1) \end{pmatrix} = \begin{pmatrix} m^1_1 & m^2_1 \\ m^1_2 & m^2_2 \end{pmatrix} \begin{pmatrix} \frac{1}{\mu_1^t}\eta_1 \\ \frac{1}{\mu_2^t}\eta_2 \end{pmatrix} = \begin{pmatrix} \eta_1 m_1^1 \left(\frac{1}{\mu_1} \right)^t + \eta_2 m_1^2 \left( \frac{1}{\mu_2} \right)^t \\ \eta_1 m^1_2\left(\frac{1}{\mu_1} \right)^t + \eta_2 m^2_2 \left( \frac{1}{\mu_2} \right)^t \end{pmatrix}
+\end{align} 
+Setting $1 + g_i = \frac{1}{\mu_i}$ for both $i$, we finally have the solutions
+\begin{align}
+	& y_1(t) = \eta_1 m_1^1(1+g_1)^t + \eta_2 m_1^2 (1+g_2)^t \\
+	& y_2(t) = \eta_1 m_2^1(1+g_1)^t + \eta_2 m_2^2 (1+g_2)^t
+\end{align}
+(It seems like we should decrement and have $t-1$'s in the exponent but this doesn't produce functions which line up with $y_1(0)$ and $y_2(0)$ correctly unless you don't, and I don't care enough to consider the matter further than that.)
+There are some important observations to make about these solutions to make sense of them. First, since $\mu_1 > |\mu_2|$, we have that 
+\[ 1+g_1 < |1+g_2| \]
+Moreover we make the following claim:
+\begin{lemma}
+	$\mu_1 < 1$, always. Furthermore $\mu_2$ is negative iff $k_2 > k_1$ (where $k_i = \frac{c_i}{v_i}$). 
+\end{lemma}
+\begin{proof}
+	If we multiply equation \ref{e11} by $1-bs_1$, multiply equation \ref{e12} by $1-bs_2$, add the two equations together, and foil everything out into individual terms (probably actually a bad idea, see below), we get a big mess, set equal to $0$. Factor out $\mu_1$ from every term it's present in the mess. All remaining terms end up having either an $m^1_1$, an $m^1_2$, or both. Factor these out from their terms. Inside of the expression multiplied by $m^1_1$, without applying any identities it should turn out that it all collapses to $c_1+v_1$. Likewise the stuff multiplied by $m^1_2$ should collapse to $c_2 + v_2$. Move the $\mu_1$ stuff over to the other side of the equation, and distribute the minus sign. What we're left with is the equation 
+\begin{align}
+	 \mu_1[(1-bs_1)m^1_1 + (1-bs_2)m^1_2] &= (c_1+v_1)m^1_1 + (c_2+v_2)m^1_2 \\
+	 &= (1-s_1)m^1_1 + (1-s_2)m^1_2
+\end{align}
+since $v_i+c_i+s_i=1$. Now since $b<1$, we have that $bs_1 < s_1$, so that $1-bs_1 > 1-s_1$. Thus the left hand side of this equation would be greater than the right hand side if $\mu_1 \geq 0$. Since equality presumably holds it must follow then that $\mu_1 < 0$. \par 
+Moving on to $\mu_2$, multiply equation \ref{e21} by $v_1 + bs_1c_1$, equation \ref{e22} by $c_1(1-bs_2)$ (distribute but don't foil!), and subtract the latter from the former. Two terms will be seen to cancel. Pull $\mu_2$ out of the appropriate terms and subtract it over to the other side, then factor $m^2_2$ out of what's left. The expression multiplied by $m^2_2$ will simplify to $v_1c_2 - c_1v_2$, so that we are left with the equation
+\[ \mu_2[(v_1+bs_1c_1)m^2_1-c_1(1-bs_2)m^2_2] = (v_1c_2 - c_1v_2)m^2_2 \]
+We know that $m^2_1$ is going to be positive while $m^2_2$ is negative. Therefore the whole expression which $\mu_2$ is multiplied by is positive. The significance of this is that the sign of the left hand side is completely determined by $\mu_2$. With this in mind, consider the right hand side. Here, again $m^3_2$ is negative, so this side's sign is the reverse of the sign of the expression $v_1c_2 - c_1v_2$. Thus $\mu_2$ is positive iff $v_1c_2 - c_1v_2$ is negative, and negative iff $v_1c_2 - c_1v_2$ is positive. But since these variables are all themselves positive, we have
+\[ v_1c_2 > c_1v_2 \iff \frac{c_2}{v_2} > \frac{c_1}{v_1}  \]
+\end{proof}
+Since $\mu_1$ is positive and less than $1$, it follows that $1+g_1$ is positive and greater than $1$, i.e. $g_1 > 0$. If the composition of capital for the wage goods industry is greater than that of the capital goods industry, then $\mu_2 < 0$ and so $1+g_2 < 0$ as well. Moreover we will have $1 < 1+g_1 < |1+g_2|$, so we have that $1+g_2 < -1$, i.e. the growth cannot decay over time - it must blow up, as it oscillates every period. \par 
+Next let's note that since $m^2_1$ is always the opposite sign as $m^2_2$, it is always the case that the sign of the second term in the first equation must always be different from the sign of the second term in the second equation. Thus even when $1+g_2 > 0$, it will always be the case that $y_1(t)$ and $y_2(t)$ blow up in \emph{opposite} directions. \par 
+From this we can make the critical conclusion about balanced growth paths: the only solutions here in which $y_1(t)$ and $y_2(t)$ both stay positive are the ones in which $1+g_2 = 0$, which itself can only happen if $\eta_2 = 0$. This itself requires that $y_1(0)$ and $y_2(0)$ satisfy the condition:
+\begin{align}
+	y_1(0) = \frac{m^1_1}{m^1_2}y_2(0)
+\end{align}
+
+

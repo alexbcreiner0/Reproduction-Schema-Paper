@@ -1,0 +1,175 @@
+\section{Overview of Marx's Reproduction Schema}
+
+\subsection{Capitalism as a Circulatory System}
+A single capital social relation is self reproducing, but this reproduction is contingent on the availability of necessary inputs: means of production and labor power. The means of production are primarily commodities which produced as the residual outputs of other capitals. In order to analyze these many flows and make them manageable, Marx breaks his capitalist economy into two broad `departments'. Department I is the collection of all industries producing means of production (capital goods), while department II is the collection of all industries producing consumable products (wage goods). This choice is not arbitrary. Rather, it is perfectly consistent with his breakdown of value itself into value in means of production ($C$) and value in living labor ($L=V+S$). Implicitly, these two departments partition the set of commodities produced by a capitalist system into two distinct use-value categories of goods.  
+
+Figure \ref{physiocratic} is a high level graphical depiction of how Marx conceived of the capitalism as an overall circulatory system. This conception is inspired by the french Physiocrats, in particular François Quesnay, a physician who based his understanding of economics on his understanding of blood flow in the human body. To Quesnay, agricultural products took the place of blood, as the material which provides life by way of it's continual flow. Marx adopted Quesnay's approach but with with the crucial correction of replacing the flow of agricultural product with the flow of labor.\footnote{Quesnay himself broke society down into the `proprietar' class consisting of landowners, the `productive' class consisting of agricultural workers, and the `sterile' class consisting of artisans and merchants. This is understandable given his experience living in France, which was overwhelmingly still an agricultural economy at the time.} We see in the figure a labor `organ' acting as the heart, `pumping' labor power into the two departments, where production occurs. Flowing outward from these departments are finished commodities which are sent to market and redistributed to the departments. The market therefore acts as a central routing hub of sorts: all goods first flow into the market, from which they can then be distributed - means of production to the departments, and consumer goods to the workers and capitalists. This diagram chooses to depict specifically the `real' flow of use-values through the system. It should be noted that facilitating each these flows of commodities are flows of money, in the opposite direction. These are omitted only for simplicity. 
+
+\begin{figure}\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, node distance=2cm]
+
+    \node (p1) at (0, 6) {$\ldots P \ldots$};
+    \node[draw, minimum width=3.5cm, minimum height=1.3cm, align=center, text width=3.5cm] (d1) at (2.7,6) {Department I\\(Means of Production)};
+    \node[draw, text width=2cm, minimum height=1.3cm, align=center] (labor) at (8, 5.5) {Labor (Pump)};
+    \node[draw, minimum width=3.5cm, minimum height=1.3cm, align=center] (d2) at (13, 6) {Department II\\(Consumer Products)};
+    \node (p2) at (15.7, 6) {$\ldots P \ldots$};
+    \node[draw, text width=2cm, minimum height=1.3cm, align=center] (market) at (8, 2.5) {The Market};
+    \node[draw, text width=2cm, minimum height=1.3cm, align=center] (cc) at (8, 0) {\small Capitalist Consumption};
+    
+    \draw[->] (labor.north) .. controls +(-0.5, 1.5) and +(1.5, 1.5) .. (d1.north); 
+    \draw[->] (labor.north) .. controls +(0.5, 1.5) and +(-1.5, 1.5) .. (d2.north); 
+    \draw[->] (market.north) -- (labor.south);
+    \draw[->] (market.north) .. controls +(-1.5, 0.5) and +(1.5,-0.2) .. (d1.east);
+    \draw[->] (market.north) .. controls +(1.5, 0.5) and +(-1.5,-0.2) .. (d2.west);
+    \draw[->] (market.south) -- (cc.north);
+    \draw[->] (d1.south) .. controls +(0.3, -2) and +(-3, 0.5) .. (market.west);
+    \draw[->] (d2.south) .. controls +(0.3, -2) and +(3, 0.5) .. (market.east);
+
+    \node (L1) at (5.2,7.9) {$L$};
+    \node (L1) at (10.5,7.9) {$L$};
+    \node (ms) at (8.4,4) {$ms$};
+    \node (mp1) at (5.5,5) {$mp$};
+    \node (mp2) at (10.3,5) {$mp$};
+    \node (c1) at (3.5, 3) {$C$};
+    \node (c2) at (12.5, 3) {$C$};
+    \node (surplus) at (8.7, 1.3) {surplus};
+
+
+\end{tikzpicture}
+}
+% \includegraphics[width=15cm]{assets/marx_reproduction_schema.png}
+\caption{Marx's conception of the capitalist economy as inspired by the French physiocrats.}\label{physiocratic}
+\end{figure}
+
+From this, we go one step further, and break the circulatory network down into three distinct and independent classes of circulations, depicted in in figure \ref{circulations}. I've chosen to label these three macro-circulations which I've labelled $\alpha$, $\beta$, and $\gamma$. (The reader is encouraged to trace these circuits in the original diagram. They will find in doing so that all lines are accounted for except for the terminal arrow to the capitalist households from the market, which I added only for completeness.) Circulations $\alpha$ and $\beta$ represent the two \emph{intra}departmental circulations. $\alpha$ is the circulation of means of production which stay within the department itself - e.g. means of production to be used in the production of more means of production. $\beta$ is the circulation of consumer goods which are consumed by workers employed in the consumer goods industries. These goods are intradepartmental insofar as they are produced by workers and then consumed by those same workers. 
+
+\begin{figure}\centering
+\includegraphics[width=15cm]{assets/compressed_1.png}
+\caption{The three major circulations of interest. See if you can identify the circuits that each of these stands in for in the previous figure.}\label{circulations}
+\end{figure}
+
+The remainder of the capital goods produced by department I which are not part of circulation $\alpha$ must go to department II, represented by the top arrow of $\gamma$. Likewise, the remainder of consumer goods produced by department II must be used to feed workers in department I, and this is represented by the bottom arrow of $\gamma$. Hence, $\gamma$ represents the \emph{inter}departmental circulation of goods within the economy. Note that this is only circulation if we allow for the transformation of goods into money. The two flows of commodities are different, and are only equal in terms of their values.
+
+This breakdown of capitalism as a system of three broad circulations of goods structures Marx's analysis. Marx proceeds to inspect each circulation thoroughly in the context of both simple and expanded reproduction. It is specifically in his inspection of the interdepartmental circulation $\gamma$ that his analysis stumbles, and so we will begin with brief summaries of his observations on the first two intradepartmental circulations, before proceeding to the main attraction.
+
+%TODO reword
+Before we get started, at this point we must address a crucial assumption which Marx makes in his analysis here: that our capitalist society maintains continual supply-demand equilibrium at all times. Marx is doing this not necessarily because he believes such a thing is possible, but because he is trying to critique the political economists of his time, who themselves analyzed capitalism under ideal conditions in order to diagnose its viability as a system capable of producing stable prosperity and growth for all people. Today, equilibrium models such as this are seen as much more questionable, and this is for good reason. But those objections do not need to concern us (or Marx) here, at least not yet. Whether such equilibrium economies can possibly exist in real life or not (they cannot), the important thing is to note that this \emph{should} be precisely the situation in which markets and capital can perform at their best. If the outcomes observed in such a `steady state' equilibrium system turn out to be undesirable, then regardless of whether such a system is possible or not, this would be very bad news for anyone who would advocate for free markets, and for actual existing economies which in any way approximate perfect market dynamics.
+
+The assumption of perfect supply-demand equilibrium here is important to Marx's analysis because it determines the fundamental question he intends to ask as he looks at these three circulations: what is socially necessary for such a system to continue? 
+
+\subsubsection{Circulation $\alpha$: Problems of the Supply Chain}
+
+Looking at $\alpha$, Marx notes that this circulation involves \emph{all} possible supply chains, since by definition end-products (produced by department II) are never going to be inputs to the production of other commodities. Marx notes that this circulation involves a disproportionate amount of fixed capital, which is characterized by long and varied turnover rates. Fixed capital is also expensive, in the sense that it tends to require a large sum of capital \emph{advanced}. Thus Marx observes that capitalists in department I will be forced to hoard a portion of their capital in order to be ready to afford to replace it when that time comes. Hoarding is antithetical to capital, as it represents a blockage in the overall flow of social activity. Thus Marx arrives at the basic contradiction implicit to circulation $\alpha$: On the one hand, capitalists must repeatedly pause their individual flows of capital by hoarding money to pay for replacement of their fixed capital. On the other hand, the fixed capital being hoarded for are essential links in the supply chains of other capitalists. This creates the danger that capitalists might find themselves held up waiting for capital inflows being which are stuck being hoarded by other capitalists. It is thus here in circulation $\alpha$ that the contradictions of fixed and circulating capital naturally rear their head, revealing a latent potential for supply chain disruption. Like most contradictions Marx identifies throughout the volumes of Capital, there is no guarantee that crises of the supply chain will result from this observation. Rather, Marx is observing a tension implicit to how capitalism must operate. These tensions are useful to observe in that they allow us to understand causally many otherwise disparate developments in the history of capitalism. Here, for example, we can understand mass adoption of just-in-time production techniques. 
+
+\subsubsection{Circulation $\beta$: Problems of Overproduction/Underconsumption}
+
+Turning to circulation $\beta$, Marx observes observes that unlike circulation $\alpha$, the health of circulation $\beta$ depends on continual rational consumption on the part of the working class. Whatever the basket of goods composing the means of subsistence happens to be, the ability for these capitals to renew themselves is contingent on workers purchasing and consuming goods in the way that capitalists want or expect them to. Additionally, just as circulation $\alpha$ had a hoarding problem on the part of the capitalists, circulation $\beta$ has a hoarding problem on the part of the workers, since the decision to save money is the decision to not spend it and renew the circulation of capital. Capitalists are therefore going to have a tendency to hate seeing their workers accumulate savings. They are also going to have a tendency to obsess over their worker's spending habits. Perhaps most interestingly, they are going to want to see workers spending their wages as quickly as possible, in order to minimize turnover times. Thus, where contradictions between fixed and circulating capital found their representation in circulation $\alpha$, it is $\beta$ where we can observe all manner of contradictions of worker consumption.  
+
+\subsection{Circulation $\gamma$: The True Object of Interest}
+This third circulation - the interdepartmental circulation - is Marx's primary concern among the three. It is clearly the most delicate of the three, and it is equally clear that Marx believed he could find something of significance here by singling it out. Let's look at how he went about this. 
+
+\subsubsection{Simple Reproduction}
+Again, Marx is primarily concerned with asking the question: what is socially necessary in order to maintain continual supply-demand equilibrium between the two departments? It is in circulation $\gamma$ where the requirements become most delicate, and most interesting. To start, Marx seeks to determine the conditions for maintaining equilibrium between the two departments. Let $Y_1$ and $Y_2$ denote the total value output from departments I and II respectively. As we did with society as a whole, we can divide these value outputs into $C$, $V$ and $S$ components. 
+
+\begin{equation}
+    Y_1 = C_1+V_1+S_1
+\end{equation}
+
+\begin{equation}
+    Y_2 = C_2+V_2+S_2
+\end{equation}
+
+To clarify, what we have in $Y_1$ is the sum total value of all commodities produced by department I at the end of a production period. Consider figure \ref{circulations}. Each of the arrows of this diagram represents simultaneously a flow of real goods, but also a flow of value. We are assuming simple reproduction, meaning that no value is accumulating. In other words, the total value circulating within the arrows of figure \ref{circulations} must be equal to $Y_1+Y_2$. Our task is to see where each of the six components belongs. 
+
+Let's begin with $C_1$. This is therefore the total value of all means of production - all dead labor - used by department I. If department I used this total value in producing $Y_1$, then in the context of simple reproduction this is exactly the amount that they will need to use in the next production period. In other words, the value circulating through circulation $\alpha$ is exactly $C_1$. Since there is only one more outgoing arrow from department I, this means that the amount of value moving from department I to department II is precisely $V_1+S_1$. 
+
+Turning next to the output from department II. In particular, let's look at $V_2$ and $S_2$. $V_2$ is an output, but it is also the total wages paid to workers in department II. Again constrained as we are by the assumption of simply reproduction, it follows that workers must spend exactly this amount in purchasing consumer goods. Additionally, simple reproduction requires that capitalists not be reinvesting, and thus they must be consuming all of their surplus. Meanwhile, $S_2$ is the surplus value produced by the capitalist in department II. It follows then that they must be consuming exactly this amount of their own departmental output. Since this accounts for all consumption of workers and capitalists involved in department II, we have our answer for the total value of circulation $\beta$: $V_2+S_2$.
+
+This leaves the remaining $C_2$, which only has one place it can go, just as we say for $V_1+S_1$. We therefore have that the value flowing from department II to department I is $C_2$. Figure \ref{simple-reproduction} displays our system with these amounts labelled.
+
+\begin{figure}\centering
+% % \resizebox{\textwidth}{!}{%
+% \begin{tikzpicture}[>=Stealth, node distance=2cm]
+
+%     % \node[draw, scale=0.3, minimum width=3.5cm, minimum height=1.4cm] (d1) at (4,2) {Department I};
+%     % \node[draw, scale=0.3, minimum width=3.5cm, minimum height=1.4cm] (d2) at (6,2) {Department II};
+
+%     % \draw[->] ($ (d1.north) + (-0.2,0) $) .. controls +(-1, 1.5) and +(-1, -1.5) .. ($ (d1.south) + (-0.2,0) $);
+    
+%     \node[draw, minimum width=3.5cm, minimum height=1.4cm] (d1) at (2,2) {Department I};
+%     \node[draw, minimum width=3.5cm, minimum height=1.4cm] (d2) at (8,2) {Department II};
+
+%     \draw[->] ($ (d1.north) + (-0.5,0) $) .. controls +(-2.8, 2.8) and +(-2.8, -2.8) .. ($ (d1.south) + (-0.5,0) $);
+    
+
+%     % \draw[->] (labor.north) .. controls +(-0.5, 1.5) and +(1.5, 1.5) .. (d1.north); 
+%     % \draw[->] (labor.north) .. controls +(0.5, 1.5) and +(-1.5, 1.5) .. (d2.north); 
+%     % \draw[->] (market.north) -- (labor.south);
+%     % \draw[->] (market.north) .. controls +(-1.5, 0.5) and +(1.5,-0.2) .. (d1.east);
+%     % \draw[->] (market.north) .. controls +(1.5, 0.5) and +(-1.5,-0.2) .. (d2.west);
+%     % \draw[->] (market.south) -- (cc.north);
+%     % \draw[->] (d1.south) .. controls +(0.3, -2) and +(-3, 0.5) .. (market.west);
+%     % \draw[->] (d2.south) .. controls +(0.3, -2) and +(3, 0.5) .. (market.east);
+
+%     % \node (surplus) at (8.7, 1.3) {surplus};
+% \end{tikzpicture}
+% % }
+\includegraphics[width=15cm]{assets/simple-reproduction.png}
+\caption{The three major circulations of interest}\label{simple-reproduction}
+\end{figure}
+
+% \begin{figure}\centering
+% \resizebox{\textwidth}{!}{%
+% \begin{tikzpicture}[>=Stealth, node distance=2cm]
+
+%     \node (p1) at (0, 6) {$\ldots P \ldots$};
+%     \node[draw, minimum width=3.5cm, minimum height=1.3cm, align=center, text width=3.5cm] (d1) at (2.7,6) {Department I\\(Means of Production)};
+%     \node[draw, text width=2cm, minimum height=1.3cm, align=center] (labor) at (8, 5.5) {Labor (Pump)};
+%     \node[draw, minimum width=3.5cm, minimum height=1.3cm, align=center] (d2) at (13, 6) {Department II\\(Consumer Products)};
+%     \node (p2) at (15.7, 6) {$\ldots P \ldots$};
+%     \node[draw, text width=2cm, minimum height=1.3cm, align=center] (market) at (8, 2.5) {The Market};
+%     \node[draw, text width=2cm, minimum height=1.3cm, align=center] (cc) at (8, 0) {\small Capitalist Consumption};
+    
+%     \draw[->] (labor.north) .. controls +(-0.5, 1.5) and +(1.5, 1.5) .. (d1.north); 
+%     \draw[->] (labor.north) .. controls +(0.5, 1.5) and +(-1.5, 1.5) .. (d2.north); 
+%     \draw[->] (market.north) -- (labor.south);
+%     \draw[->] (market.north) .. controls +(-1.5, 0.5) and +(1.5,-0.2) .. (d1.east);
+%     \draw[->] (market.north) .. controls +(1.5, 0.5) and +(-1.5,-0.2) .. (d2.west);
+%     \draw[->] (market.south) -- (cc.north);
+%     \draw[->] (d1.south) .. controls +(0.3, -2) and +(-3, 0.5) .. (market.west);
+%     \draw[->] (d2.south) .. controls +(0.3, -2) and +(3, 0.5) .. (market.east);
+
+%     \node (L1) at (5.2,7.9) {$L$};
+%     \node (L1) at (10.5,7.9) {$L$};
+%     \node (ms) at (8.4,4) {$ms$};
+%     \node (mp1) at (5.5,5) {$mp$};
+%     \node (mp2) at (10.3,5) {$mp$};
+%     \node (c1) at (3.5, 3) {$C$};
+%     \node (c2) at (12.5, 3) {$C$};
+%     \node (surplus) at (8.7, 1.3) {surplus};
+
+
+% \end{tikzpicture}
+% }
+By making these observations Marx obtains his equilibrium condition for capitalism under the special case of simple reproduction. To put it bluntly, the two `rest-of-its' which we found have to equal one another. Expressed mathematically, we have the condition:
+
+\begin{equation}
+    V_1+S_1 = C_2
+\end{equation}
+
+What Marx does next is inspired by Quesnay's \emph{Tableau économique}. With that as a basis, he attempts to work out a concrete numerical example of flows between the two departments which facilitate an expanding economy. The numbers and calculations in the case of simple reproduction are not important to me, and there is nothing wrong with them. The exact numbers and calculations used in the case of expanding reproduction are where the problems lie, but even these are not as important to me as his conceptual set up. The numbers I mention in this summary will only be for the sake of pointing out issues which Marx may or may not have been aware of, and which our own model will need to account for. Later, towards the end of this paper when we are in a better position to understand it, we will look at his example more closely. 
+
+\subsubsection{Marx's Approach: Expanded Reproduction}
+
+Equipped with this equilibrium condition, Marx moves on to the case of expanded reproduction - i.e. the case in which capitalists are reinvesting their surplus and expanding the scale of their production. There are multiple ways in which an economy can go about growing. Capitalists have a choice not only of how much surplus to choose to reinvest, but also the choice of \emph{where} to invest it. A growing economy could favor department I over department II, for example. Marx makes his intentions clear on how he wants his capitalist economy to grow up front: \emph{Now let us analyse scheme a) more closely. Let us suppose that both I and II accumulate one half of their surplus-value, that is to say, convert it into an element of additional capital, instead of spending it as revenue.} \cite{volume_ii}(p. 582)
+
+This quote expresses Marx's clear initial intention for what he wanted his model to do. He wanted to have capitalists from both departments investing a fixed proportion of their surplus value; in his specific example, half. This is reasonable. However, \emph{it is not at all what he proceeds to do}. In actuality, Marx's proceeding numerical work has it being the case that at the end of each production period, capitalists from department I reinvest half of their surplus value, and \emph{then, only after this, capitalists from department II would reinvest exactly the amount necessary to allow for this} to be possible. 
+
+This is quite a strange choice, for a variety of reasons, not least of which being the fact that it flies in the face of what he said he was going to do just pages earlier. It also makes no sense as a realistic model of how the capitalist system works or how capitalists actually behave. Capitalists in department II are not simply going to wait for capitalists in department I to make their investments first before reacting. (This makes even less sense when we realize that many of these capitalists likely have investments in both departments, and are thus bifurcating their own investment behaviors based on where their profits came from.) 
+
+Much has already been said on the matter of this strange choice of this reinvestment scheme. I don't think it really needs to be explained for readers to understand the unsatisfactory nature of having capitalists in department II being effectively slaves to the capitalists in department I. To quote Morishima on the matter: \emph{The un-natural adjustment of the rate of accumulation by capitalists of department II to the exogeneously determined rate of accumulation in department I was invented by Marx merely as a deus ex machina. However we should not be too surprised that Marx performed so poorly in this case. Even Walras could not properly solve the simultaneous differential (or difference) equations describing the process of tatonnement. Remembering that Marx had begun his academic career as a philosophical student and learned mathematical economics by himself, we should be greatly impressed by his model, which may be taken as the prototype of the present day Leontief-von Neumann models. In mathematical economics, like other sciences, the most important thing is to pose fundamental problems.} (\cite{morishima} p. 125)
+
+However, we must again note that Marx \emph{did} initially pose the problem correctly. It is unclear to me from my own reading whether or not Marx was consciously aware that the numerical example he had worked out wasn't the reinvestment scheme he originally proposed. Our completion of Marx's work will be to work out his original idea: to creating a growth model in which capitalists from both departments are reinvesting half of their surplus value. We haven't gone through the details of Marx's calculations yet - we leave this to later in the paper. I believe at that point it will be easier to evaluate. 
+
+
