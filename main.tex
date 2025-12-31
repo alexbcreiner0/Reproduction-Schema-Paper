@@ -1,66 +1,66 @@
-% \pdfoutput=1
 \documentclass{article}
-
-% --- Core, arXiv-friendly setup (pdflatex) ---
-\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
-
-% --- Math ---
-\usepackage{amsmath,amssymb,amsfonts,amsthm}
-\usepackage{mathtools}
-\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usetikzlibrary{graphs, graphdrawing, quotes, arrows.meta, positioning, calc}
+\usegdlibrary{force}
+\usepackage{graphicx}
+% Package which has the nice looking empty set symbol (\varnothing)
+\usepackage{amssymb}
+% Package with the ceiling function
+%\usepackage{mathtools}
+%\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\usepackage{amsmath} 
+\usepackage{amsfonts}
+\usepackage{amssymb}
 \usepackage{cancel}
 
-% --- Graphics ---
-\usepackage{graphicx}
-\usepackage{tikz}
-% IMPORTANT: only load Lua-free TikZ libs. DO NOT load 'graphdrawing' or usegdlibrary.
-\usetikzlibrary{arrows.meta,positioning,calc,quotes}
+\usepackage{endnotes}
+\usepackage{mathtools}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\usepackage{verbatim}
+\usepackage{lmodern}
 
-% --- Bibliography (see "Biblatex on arXiv" notes below) ---
-\usepackage[numbers,sort&compress]{natbib}
-% \usepackage[backend=biber,style=numeric]{biblatex}
-% \addbibresource{bibliography.bib}
+\usepackage{biblatex}
+\addbibresource{bibliography.bib}
 
-% --- Links ---
+% Makes table of contents links clickable in pdf readers
 \usepackage[colorlinks=true, linkcolor=blue, urlcolor=cyan, citecolor=blue, filecolor=magenta, pdfpagemode=FullScreen]{hyperref}
 \urlstyle{same}
 
-% --- Theorems ---
-\theoremstyle{plain} % 'plain', 'definition', or 'remark' are the valid styles
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{fact}{Fact}[section]
-\newtheorem{lemma}{Lemma}[section]
-\newtheorem{corollary}{Corollary}[section]
-\newtheorem{claim}{Claim}[section]
+\makeatother
 
-% --- Small custom bits ---
-% Your environment was missing an "end" part; give it an empty one:
-\newenvironment{ltv}{\textbf{The (Naive) Labor Theory of Value:}}{}
+\newenvironment{ltv}{\textbf{The (Naive) Labor Theory of Value:}}
 
-% Inline icon you defined with TikZ is fine on pdflatex:
+% Define the custom symbol
 \newcommand{\nearrowsearrow}{%
   \begin{tikzpicture}[baseline=-0.8ex, scale=0.2]
-    \draw[->] (0.5,0) -- (2, 1.5);
+    % Draw the northeast arrow
+    \draw[->] (0.5,0) -- (2,1.5);
+    % Draw the southeast arrow
     \draw[->] (0.5,0) -- (2,-1.5);
-  \end{tikzpicture}%
+  \end{tikzpicture}
 }
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+
+\theoremstyle{theorem}
+\newtheorem{fact}{Fact}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{claim}{Claim}[section]
 
 \title{Morishima's Disproportionality Crises and the Contradictions Between Use-Value and Exchange-Value: An Exegesis on Marx's Reproduction Schema}
 \author{Alex Creiner}
 \date{}
 
-
-
 \begin{document}
 
 \maketitle
-
-\begin{abstract}
-    The notion of a disproportionality crisis as a conclusion to Marx's reproduction schema from Capital volume II is nothing new. However, those presentations put forward are for the most part based on Marx's own work in volume II, which is largely agreed upon to be incomplete and deeply flawed in it's execution even on Marx's own terms. In his 1973 work Marx's economics, Morishima proposes a complextion of Marx's reproduction schema based on a correction to his investment scheme. This paper seeks to provide some additional qualitative exegesis on this model. In evaluating his model, we find that the crisis of disproportionality can be seen as a manifestation of the basic contradiction between use-value and exchange-value that Marx outlines in volume I. We additionally note within the model that these crises are distinct and independent of the so-called crisis of overproduction. From this independence the socially necessary of crises within Marx's theory can be witnessed as a conclusion, rather than an assertion. This and more is done in a way which should be more mathematically approachable to readers than Morishima's own presentation, additionally providing an interactive applet with which readers can explore the model visually on their own. Finally, we consider the transformation problem, and takes a cybernetic lens towards a hidden function of money which can be observed within his model: one of obfuscation and information suppression.
-\end{abstract}
 
 \tableofcontents
 
@@ -108,8 +108,6 @@ To reiterate, all of this will be done without any special mathematical backgrou
 \input{appendices/solving-difference-eqns}
 
 %\theendnotes
-\bibliographystyle{abbrvnat}  % or plainnat, unsrtnat, etc.
-\bibliography{bibliography}    % uses bibliography.bib
-% \printbibliography
+\printbibliography
 
 \end{document}
